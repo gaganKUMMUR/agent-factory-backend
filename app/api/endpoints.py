@@ -105,6 +105,7 @@ async def invoke_agent(
                     "role": "user",
                     "content": request.input_data["query"]
                 }]}
+        print(input_data)
         result = agent_module.run_graph(input_data)
         
         # Clean up env vars if they were set
@@ -126,3 +127,21 @@ async def list_agents(db: AsyncSession = Depends(session.get_db)):
     """
     agents = await crud.get_all_agents(db)
     return agents
+
+@router.delete("/delete/{agent_id}", response_model=str)
+async def delete_agent(agent_id:str, db :AsyncSession= Depends(session.get_db)):
+    """
+    Deletes the Agent with Agent ID 
+    """
+    try:
+
+        result = await crud.delete_agent(agent_id=agent_id, db=db)
+        if result == True:
+            return  "Successfully deleted the agent"
+        else:
+            return "No agent found with the specifed id"
+        
+    except ValueError as ve: # Specifically catch missing env vars
+        raise HTTPException(status_code=400, detail=str(ve))
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=f"Failed to invoke agent: {str(e)}")
