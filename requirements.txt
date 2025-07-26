@@ -1,0 +1,11 @@
+fastapi
+uvicorn
+sqlalchemy
+langchain
+langgraph
+langchain-google-genai
+python-dotenv
+pydantic
+aiosqlite
+pydantic-settings
+greenlet
